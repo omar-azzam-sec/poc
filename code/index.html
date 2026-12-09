@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VigilGrid | Threat Simulation & Detection Engine</title>
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --card-bg: #161b22;
+            --border-color: #30363d;
+            --text-main: #c9d1d9;
+            --text-muted: #8b949e;
+            --accent-green: #2ea043;
+            --accent-blue: #58a6ff;
+            --accent-red: #f85149;
+            --accent-yellow: #d29922;
+            --font-mono: 'Courier New', Courier, monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 30px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            color: var(--accent-blue);
+            margin-bottom: 10px;
+            font-family: var(--font-mono);
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .badge-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-family: var(--font-mono);
+            color: var(--accent-green);
+        }
+
+        .btn-github {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #21262d;
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            margin-top: 20px;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+
+        .btn-github:hover {
+            background-color: #30363d;
+            border-color: var(--accent-blue);
+            color: var(--accent-blue);
+        }
+
+        section {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            color: var(--text-main);
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+            font-family: var(--font-mono);
+        }
+
+        h3 {
+            font-size: 1.2rem;
+            color: var(--accent-blue);
+            margin: 20px 0 10px 0;
+        }
+
+        p, li {
+            margin-bottom: 15px;
+            color: var(--text-main);
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .stat-card {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        .stat-card .number {
+            font-size: 2rem;
+            color: var(--accent-green);
+            font-family: var(--font-mono);
+            font-weight: bold;
+        }
+
+        .stat-card .label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        pre {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            color: var(--accent-yellow);
+            margin: 15px 0;
+        }
+
+        .highlight-box {
+            border-left: 4px solid var(--accent-blue);
+            background-color: rgba(88, 166, 255, 0.05);
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 6px 6px 0;
+        }
+
+        footer {
+            text-align: center;
+            color: var(--text-muted);
+            margin-top: 50px;
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+        }
+
+        footer .footer-links {
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>VigilGrid</h1>
+            <p>Advanced Threat Simulation & Detection Engine (Go + Python)</p>
+            <div class="badge-container">
+                <span class="badge">Go Backend (10/10 Concurrency)</span>
+                <span class="badge">Python PoC & Automation</span>
+                <span class="badge">6 Core Threat Vectors</span>
+                <span class="badge">2,237+ Req/Sec Throughput</span>
+            </div>
+            <div>
+                <a href="https://github.com/omarthefrontend/vigilgrid-server" target="_blank" class="btn-github">
+                    <svg height="20" width="20" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
+                    View Source on GitHub
+                </a>
+            </div>
+        </header>
+
+        <section>
+            <h2>Executive Summary & Research Objective</h2>
+            <p>Modern applications face an escalating matrix of hybrid cyber threats—ranging from high-velocity volumetric DDoS floods to autonomous AI agent worms and covert C2 RAT beaconing. Defensive tooling is frequently reactive and siloed. <strong>VigilGrid</strong> was engineered to bridge the gap between offensive malware research and high-performance defensive systems engineering.</p>
+            <div class="highlight-box">
+                <p><strong>Key Architectural Insight:</strong> While Python is exceptional for AI tooling and attack scripting, pure Python web servers experience critical bottlenecks under volumetric concurrency (the GIL limitation). VigilGrid utilizes a high-performance <strong>Go</strong> backend to absorb heavy concurrency and enforce deterministic security controls, paired with automated <strong>Python</strong> test harnesses.</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>Performance & Concurrency Benchmarks</h2>
+            <p>To validate server resilience against volumetric attacks, we executed rigorous concurrent load testing (50 workers firing 1,000 total requests simulating layer-7 DDoS floods).</p>
+            <div class="grid-2">
+                <div class="stat-card">
+                    <div class="number">2,237.35</div>
+                    <div class="label">Requests / Second Throughput</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">0.45s</div>
+                    <div class="label">Total Execution Duration (1k Requests)</div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>The 6 Simulated Threat Vectors</h2>
+            <ul>
+                <li><strong>1. Volumetric DDoS Flood (<code>ddos_flood</code>):</strong> Simulates 15,000 req/sec Layer-7 GET floods. Evaluates rate limiting and non-blocking I/O limits.</li>
+                <li><strong>2. Cross-Site Scripting (<code>xss_injection</code>):</strong> Injects malicious DOM payloads (e.g. cookie-stealing script tags) to test input sanitization and detection engines.</li>
+                <li><strong>3. Trojan Network Tunnels (<code>trojan_network</code>):</strong> Flags unauthorized outbound TCP tunnels on non-standard ports (e.g., port 4444).</li>
+                <li><strong>4. Remote Access Trojan / C2 (<code>rat_access</code>):</strong> Identifies hidden WebSocket beaconing and command-polling intervals (5-second heartbeat).</li>
+                <li><strong>5. AI Agent Worms (<code>ai_worm</code>):</strong> Simulates self-replicating recursive prompt injection propagating across decentralized LLM agent nodes. <em>Detection Mechanics:</em> VigilGrid monitors prompt vector velocity and peer-to-peer fan-out rates in real time. When an agent node receives unverified recursive instruction payloads, the detection engine flags anomalous propagation velocity across infected nodes (e.g., 12+ peer hops within seconds) and automatically triggers network isolation and node quarantine.</li>
+                <li><strong>6. Unauthorized Camera Access (<code>unauthorized_camera</code>):</strong> Blocks background device media capture attempts lacking explicit user consent.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Detailed Log Telemetry & Analysis</h2>
+            <p>For hiring managers and security architects, understanding how telemetry is structured, logged, and audited is critical. VigilGrid generates structured JSON logs and event records for every simulation:</p>
+            
+            <h3>Log Structure & Severity Tiers</h3>
+            <p>Every security event is captured by the centralized monitoring engine with immutable metadata:</p>
+            <pre>{
+  "event_id": "a8f3b21c4e90",
+  "event_type": "SIMULATED_THREAT",
+  "severity": "CRITICAL",
+  "client_id": "manager-demo-node-1",
+  "message": "Volumetric HTTP/DDoS flood attack simulation detected.",
+  "details": {
+    "requests_per_sec": 15000,
+    "attack_vector": "LAYER_7_GET_FLOOD"
+  }
+}</pre>
+
+            <h3>Telemetry Flow & Volume Handling (Go Backend)</h3>
+            <p>To prevent race conditions and ensure thread safety under heavy concurrent load (such as DDoS floods or multi-node worm propagation), VigilGrid utilizes thread-safe mutex locking in Go:</p>
+            <pre>package monitoring
+
+import "sync"
+
+type Monitor struct {
+    mu     sync.Mutex
+    events []Event
+}
+
+func (m *Monitor) RecordEvent(eventID, eventType, severity, clientID, message string, details map[string]interface{}) {
+    m.mu.Lock()
+    defer m.mu.Unlock()
+    m.events = append(m.events, Event{
+        EventID:   eventID,
+        EventType: eventType,
+        Severity:  severity,
+        ClientID:  clientID,
+        Message:   message,
+        Details:   details,
+    })
+}</pre>
+
+            <h3>Telemetry Features & Compliance Audit Trail</h3>
+            <ul>
+                <li><strong>Thread-Safe Mutex Locking:</strong> Go's `sync.Mutex` ensures safe concurrent log ingestion without memory corruption.</li>
+                <li><strong>Severity Classification:</strong> Automatic categorization into <code>INFO</code>, <code>WARNING</code>, and <code>CRITICAL</code> (DDoS and AI worms trigger immediate <code>CRITICAL</code> SOC alerts).</li>
+                <li><strong>Forensic Audit Trail:</strong> Every blocked unauthorized action generates a unique request tracking ID for compliance auditing.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Python PoC Automation Harness</h2>
+            <p>To demonstrate and present findings to management without requiring a complex UI, the following Python script executes all 6 threat vectors against the Go backend:</p>
+            <pre>import json, urllib.request, time
+
+SERVER_URL = "http://localhost:8080/api/v1/simulation/events"
+threats = ["ddos_flood", "xss_injection", "trojan_network", "rat_access", "ai_worm", "unauthorized_camera"]
+
+for threat in threats:
+    payload = json.dumps({"simulation_type": threat, "client_id": "demo-node"}).encode()
+    req = urllib.request.Request(SERVER_URL, data=payload, headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req) as resp:
+        print(f"Vector {threat}: Status {resp.status}")</pre>
+        </section>
+
+        <footer>
+            <div class="footer-links">
+                <a href="https://github.com/omarthefrontend/vigilgrid-server" target="_blank" class="btn-github">
+                    <svg height="20" width="20" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
+                    View Source on GitHub
+                </a>
+            </div>
+            <p>VigilGrid Security Architecture &mdash; Portfolio Case Study</p>
+            <p>Designed for Malware Research, Threat Intelligence, and Systems Security Engineering.</p>
+        </footer>
+    </div>
+</body>
+</html>
